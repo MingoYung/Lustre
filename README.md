@@ -53,6 +53,14 @@ $check = Start-Process -FilePath .\Lustre.exe -ArgumentList '--check' -Wait -Pas
 $check.ExitCode
 ```
 
+### 离线回归测试
+
+在仓库根目录运行 `.\tests\Run.ps1`。脚本使用相同的编译器，在 `work/` 下创建独立临时目录，生成测试图片与模拟工坊项目，退出时清理该目录。无需 Steam、Wallpaper Engine、FFmpeg 或 ExplorerTAP。
+
+若 Windows PowerShell 5.1 的默认策略禁止运行本地脚本，请先检查源码。在设备策略允许时，可用 `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tests\Run.ps1` 仅为本次运行指定策略。构建时将脚本路径换成 `.\Build.ps1` 即可。
+
+测试替换了桌面与后台通信接口，覆盖图库去重、收藏持久化、切换失败回退、索引保护和磨砂图像处理。测试不会切换实际壁纸或操作资源管理器。窗口跟随延迟、遮挡恢复与任务栏外观仍需在真实桌面上验证。
+
 ## 许可
 
 Lustre 源码采用 [GNU General Public License v3.0](LICENSE)（`GPL-3.0-only`）。第三方组件归各自的作者所有。仓库不包含壁纸、工坊资源或视频。
